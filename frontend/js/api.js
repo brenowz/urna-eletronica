@@ -1,85 +1,98 @@
-/* ============================================================
-   URNA ELETRÔNICA — FASE 4 (INTEGRAÇÃO FRONT + BACK)
-   js/api.js — comunicação com o servidor Java.
-   // MELHORIA FASE 4: arquivo novo.
 
-   - GET  /candidatos  -> carrega os candidatos do back-end
-   - POST /voto        -> envia cada voto confirmado
-
-   FALLBACK (SOMENTE PARA DEMONSTRAÇÃO LOCAL): se o servidor Java estiver
-   offline, a urna continua funcionando com os dados mock de candidatos.js
-   e os votos ficam apenas no localStorage de teste. Em produção, este
-   fallback deveria ser removido: sem servidor, a urna não deveria votar.
-   ============================================================ */
+// Comunicação com o servidor Java
 
 const Api = (() => {
-  // Endereço do servidor Java (UrnaServer). Pode ser trocado antes de carregar a página:
-  //   <script>window.URNA_API_BASE = "http://localhost:8080";</script>
-  const BASE = window.URNA_API_BASE || "http://localhost:8080";
-  const LIMITE_MS = 1500;   // tempo máximo de espera antes de assumir "offline"
-  let online = false;
 
-  // Começa com os dados mock; se o servidor responder, são substituídos.
-  window.CANDIDATOS_ATIVOS = window.CANDIDATOS_MOCK;
+    const BASE = "http://127.0.0.1:8080";
+    let online = false;
 
-  /** fetch com limite de tempo. */
-  async function buscar(caminho, opcoes = {}) {
-    const controlador = new AbortController();
-    const temporizador = setTimeout(() => controlador.abort(), LIMITE_MS);
-    try {
-      return await fetch(BASE + caminho, { ...opcoes, signal: controlador.signal });
-    } finally {
-      clearTimeout(temporizador);
+    window.CANDIDATOS_ATIVOS = window.CANDIDATOS_MOCK;
+
+    function converterCandidatos(lista) {
+        const mapa = {};
+
+        for (const candidato of lista) {
+
+            const cargo = candidato.cargo.toUpperCase();
+
+            if (!mapa[cargo]) {
+                mapa[cargo] = {};
+            }
+
+            mapa[cargo][candidato.numero] = candidato;
+        }
+
+        return mapa;
     }
-  }
 
-  /** Converte {CARGO:[{...}]} (formato do back-end) em {CARGO:{numero:{...}}} (formato da tela). */
-  function converterCandidatos(json) {
-    const mapa = {};
-    for (const cargo of Object.keys(json)) {
-      mapa[cargo] = {};
-      for (const c of json[cargo]) mapa[cargo][c.numero] = c;
+    async function carregarCandidatos() {
+        try {
+            const resposta = await fetch(BASE + "/candidatos");
+
+            if (!resposta.ok) {
+                throw new Error("Erro ao carregar candidatos");
+            }
+
+            const candidatos = await resposta.json();
+
+            window.CANDIDATOS_ATIVOS = converterCandidatos(candidatos);
+
+            online = true;
+
+            console.log("Candidatos carregados do Java!");
+
+        } catch (erro) {
+
+            window.CANDIDATOS_ATIVOS = window.CANDIDATOS_MOCK;
+
+            online = false;
+
+            console.log("Servidor Java offline.");
+        }
+
+        return online;
     }
-    return mapa;
-  }
 
-  /** Tenta carregar os candidatos do servidor; cai nos dados mock se falhar. */
-  async function carregarCandidatos() {
-    try {
-      const resposta = await buscar("/candidatos");
-      if (!resposta.ok) throw new Error("HTTP " + resposta.status);
-      window.CANDIDATOS_ATIVOS = converterCandidatos(await resposta.json());
-      online = true;
-    } catch (erro) {
-      // FALLBACK (apenas demonstração local): usa os candidatos mockados.
-      window.CANDIDATOS_ATIVOS = window.CANDIDATOS_MOCK;
-      online = false;
-      console.info("[URNa] Servidor Java offline — usando dados mock (modo demonstração).");
+    async function enviarVoto(cargo, numero) {
+
+        if (!online) {
+            return { enviado: false, motivo: "offline" };
+        }
+
+        try {
+            const corpo = numero === null
+                ? { cargo, branco: true }
+                : { cargo, numero };
+
+            const resposta = await fetch(BASE + "/voto", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(corpo)
+            });
+
+            return {
+                enviado: resposta.ok,
+                status: resposta.status
+            };
+
+        } catch (erro) {
+            return {
+                enviado: false,
+                motivo: "erro de rede"
+            };
+        }
     }
-    return online;
-  }
 
-  /**
-   * Envia um voto ao servidor.
-   * @param {string} cargo   ex.: "PREFEITO"
-   * @param {string|null} numero  null = voto em branco
-   */
-  async function enviarVoto(cargo, numero) {
-    if (!online) return { enviado: false, motivo: "offline" };
-    try {
-      const corpo = numero === null ? { cargo, branco: true } : { cargo, numero };
-      const resposta = await buscar("/voto", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(corpo)
-      });
-      return { enviado: resposta.ok, status: resposta.status };
-    } catch (erro) {
-      return { enviado: false, motivo: "erro de rede" };
-    }
-  }
+    return {
+        carregarCandidatos,
+        enviarVoto,
+        get online() {
+            return online;
+        }
+    };
 
-  return { carregarCandidatos, enviarVoto, get online() { return online; } };
 })();
 
 window.Api = Api;
