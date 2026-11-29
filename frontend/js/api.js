@@ -6,13 +6,12 @@ const Api = (() => {
     const BASE = "http://127.0.0.1:8080";
     let online = false;
 
-    window.CANDIDATOS_ATIVOS = window.CANDIDATOS_MOCK;
+    window.CANDIDATOS_ATIVOS = {};
 
     function converterCandidatos(lista) {
         const mapa = {};
 
         for (const candidato of lista) {
-
             const cargo = candidato.cargo.toUpperCase();
 
             if (!mapa[cargo]) {
@@ -38,15 +37,11 @@ const Api = (() => {
             window.CANDIDATOS_ATIVOS = converterCandidatos(candidatos);
 
             online = true;
-
             console.log("Candidatos carregados do Java!");
 
         } catch (erro) {
-
-            window.CANDIDATOS_ATIVOS = window.CANDIDATOS_MOCK;
-
+            window.CANDIDATOS_ATIVOS = {};
             online = false;
-
             console.log("Servidor Java offline.");
         }
 
@@ -54,9 +49,8 @@ const Api = (() => {
     }
 
     async function enviarVoto(cargo, numero) {
-
         if (!online) {
-            return { enviado: false, motivo: "offline" };
+            return { enviado: false };
         }
 
         try {
@@ -78,16 +72,29 @@ const Api = (() => {
             };
 
         } catch (erro) {
-            return {
-                enviado: false,
-                motivo: "erro de rede"
-            };
+            online = false;
+            return { enviado: false };
+        }
+    }
+
+    async function reiniciarVotacao() {
+        try {
+            const resposta = await fetch(BASE + "/reiniciar", {
+                method: "POST"
+            });
+
+            return resposta.ok;
+
+        } catch (erro) {
+            online = false;
+            return false;
         }
     }
 
     return {
         carregarCandidatos,
         enviarVoto,
+        reiniciarVotacao,
         get online() {
             return online;
         }

@@ -1,282 +1,313 @@
-/* ============================================================
-   URNA ELETRÔNICA — FASE 1 (FRONT-END)
-   js/app.js — orquestração do fluxo de votação.
 
-   Máquina de estados da sessão:
-     AGUARDANDO_DIGITOS -> (número completo: CANDIDATO_ENCONTRADO | NUMERO_NULO)
-     -> CONFIRMADO (avanca de cargo) -> ... -> FIM -> reinicia.
+// Controle do fluxo de votação
 
-   Responsabilidades:
-     - manter o estado da votação (cargo atual, dígitos, votos);
-     - buscar candidato nos dados mock (futuro: backend Java);
-     - emitir o som de confirmação via Web Audio API;
-     - registrar os votos em localStorage (APENAS para testes —
-       na Fase 2 o backend Java assume essa função);
-     - controlar a tela final (FIM) e o reinício da sessão.
-   ============================================================ */
-
-/* ---------- sequência de cargos e quantidade de dígitos ---------- */
 const CARGOS = [
-  { nome: "VEREADOR", digitos: 5 },
-  { nome: "PREFEITO", digitos: 2 }
+    { nome: "VEREADOR", digitos: 5 },
+    { nome: "PREFEITO", digitos: 2 }
 ];
 
-/* ---------- estado da sessão ---------- */
 const estado = {
-  indiceCargo: 0,
-  digitos: [],
-  votoBranco: false,
-  candidato: null,
-  votosDaSessao: [],   // registros desta sessão, persistidos em localStorage
-  finalizada: false
+    indiceCargo: 0,
+    digitos: [],
+    votoBranco: false,
+    candidato: null,
+    finalizada: false,
+    processando: false,
+    pronta: false
 };
 
-const visor  = new Visor();
+const visor = new Visor();
+
 const teclado = new Teclado({
-  digitar:  digitar,
-  branco:   votarBranco,
-  corrige:  corrigir,
-  confirma: confirmar
+    digitar: digitar,
+    branco: votarBranco,
+    corrige: corrigir,
+    confirma: confirmar
 });
 
-/* ============================================================
-   AÇÕES DO ELEITOR
-   ============================================================ */
+// Verifica se a urna pode receber comandos
+function podeVotar() {
+    if (estado.finalizada || estado.processando) {
+        return false;
+    }
 
-/** Recebe um dígito digitado, se ainda houver espaço. */
+    if (!estado.pronta || !Api.online) {
+        visor.mostrarMensagem(
+            "Servidor indisponível. Atualize a página.", true
+        );
+        return false;
+    }
+
+    return true;
+}
+
+// Recebe os números digitados
 function digitar(valor) {
-  if (estado.finalizada) return;
+    if (!podeVotar()) return;
 
-  const cargoAtual = CARGOS[estado.indiceCargo];
+    const cargoAtual = CARGOS[estado.indiceCargo];
 
-  // Número já completo (ou voto em branco ativo): ignora novos dígitos
-  if (estado.digitos.length >= cargoAtual.digitos || estado.votoBranco) return;
+    if (estado.digitos.length >= cargoAtual.digitos || estado.votoBranco) {
+        return;
+    }
 
-  estado.digitos.push(valor);
-  estado.candidato = localizarCandidato();
-  atualizarTela();
-}
+    estado.digitos.push(valor);
+    estado.candidato = localizarCandidato();
 
-/** Pressiona BRANCO: só vale ANTES de começar a digitar. */
-function votarBranco() {
-  if (estado.finalizada) return;
-  if (estado.digitos.length > 0) {
-    visor.mostrarMensagem("Para votar em BRANCO, pressione CORRIGE primeiro.", true);
-    return;
-  }
-  estado.votoBranco = true;
-  atualizarTela();
-}
-
-/** Pressiona CORRIGE: limpa o voto atual e recomeça o cargo. */
-function corrigir() {
-  if (estado.finalizada) return;
-  estado.digitos = [];
-  estado.votoBranco = false;
-  estado.candidato = null;
-  atualizarTela();
-}
-
-/** Pressiona CONFIRMA: valida, registra e avança. */
-function confirmar() {
-  if (estado.finalizada) return;
-
-  const cargoAtual = CARGOS[estado.indiceCargo];
-  const numeroCompleto = estado.digitos.length === cargoAtual.digitos;
-
-  // Validações com mensagens no visor (comportamento real da urna)
-  if (estado.votoBranco) {
-    registrarVoto(cargoAtual, "BRANCO", null, null);
-  } else if (!numeroCompleto) {
-    visor.mostrarMensagem("Digite o número completo antes de confirmar.", true);
-    return;
-  } else if (estado.candidato === null) {
-    registrarVoto(cargoAtual, "NULO", null, estado.digitos.join(""));
-  } else {
-    registrarVoto(cargoAtual, "VALIDO", estado.candidato, estado.candidato.numero);
-  }
-
-  emitirSomConfirmacao();
-  avancarCargoOuFinalizar();
-}
-
-/* ============================================================
-   REGRAS INTERNAS
-   ============================================================ */
-
-/** Busca o candidato pelo número digitado nos dados mock. */
-function localizarCandidato() {
-  const cargoAtual = CARGOS[estado.indiceCargo];
-  if (estado.digitos.length < cargoAtual.digitos) return null;
-
-  const numero = estado.digitos.join("");
-  // MELHORIA FASE 4: usa os candidatos ativos (servidor Java ou, se offline, o mock)
-  const tabelaDoCargo = window.CANDIDATOS_ATIVOS[cargoAtual.nome] || {};
-  return tabelaDoCargo[numero] || null;
-}
-
-/**
- * MELHORIA FASE 4: registra o voto.
- *  1) envia ao servidor Java (POST /voto), se estiver online;
- *  2) mantém o contador de teste no localStorage (BUG-F3: com try/catch;
- *     BUG-F4: no modo realista não guarda a escolha do eleitor).
- */
-function registrarVoto(cargo, tipo, candidato, numeroDigitado) {
-  const realista = visor.modoRealistaAtivo;
-
-  const registro = {
-    cargo: cargo.nome,
-    tipo: realista ? null : tipo,                                 // BUG-F4
-    candidato: realista || !candidato ? null : candidato.nomeUrna,
-    numero: realista ? null : numeroDigitado,
-    horario: realista ? null : new Date().toISOString(),
-    modoRealista: realista
-  };
-  estado.votosDaSessao.push(registro);
-
-  // Envio ao back-end (não bloqueia a urna se falhar)
-  Api.enviarVoto(cargo.nome, tipo === "BRANCO" ? null : numeroDigitado).then((r) => {
-    if (!r.enviado && Api.online) console.warn("[URNa] Falha ao enviar o voto ao servidor:", r);
-  });
-
-  // Contador de teste (BUG-F3: uma falha de armazenamento NUNCA pode travar o voto)
-  try {
-    const historico = carregarHistoricoTeste();
-    historico.push(registro);
-    localStorage.setItem("urna_votos_teste", JSON.stringify(historico));
-    console.groupCollapsed(`[URNa] Voto registrado — ${cargo.nome}`);
-    console.log(registro);
-    console.log(`Total de votos no teste: ${historico.length}`);
-    console.groupEnd();
-  } catch (erro) {
-    console.warn("[URNa] localStorage indisponível; contador de teste ignorado.", erro);
-  }
-}
-
-/** Lê o histórico de votos de teste gravado em sessões anteriores. */
-function carregarHistoricoTeste() {
-  try {
-    return JSON.parse(localStorage.getItem("urna_votos_teste")) || [];
-  } catch {
-    return [];
-  }
-}
-
-/** Avança para o próximo cargo ou encerra a votação. */
-function avancarCargoOuFinalizar() {
-  estado.indiceCargo++;
-  estado.digitos = [];
-  estado.votoBranco = false;
-  estado.candidato = null;
-
-  if (estado.indiceCargo >= CARGOS.length) {
-    finalizarSessao();
-  } else {
     atualizarTela();
-  }
 }
 
-/** Exibe a tela de FIM (igual à urna real: fundo verde, "FIM" gigante). */
+// Ativa o voto em branco
+function votarBranco() {
+    if (!podeVotar()) return;
+
+    if (estado.digitos.length > 0) {
+        visor.mostrarMensagem(
+            "Para votar em BRANCO, pressione CORRIGE primeiro.", true
+        );
+        return;
+    }
+
+    estado.votoBranco = true;
+    atualizarTela();
+}
+
+// Limpa o número digitado
+function corrigir() {
+    if (!podeVotar()) return;
+
+    estado.digitos = [];
+    estado.votoBranco = false;
+    estado.candidato = null;
+
+    atualizarTela();
+}
+
+// Confirma o voto somente após a resposta do Java
+async function confirmar() {
+    if (!podeVotar()) return;
+
+    const cargoAtual = CARGOS[estado.indiceCargo];
+
+    if (!estado.votoBranco && estado.digitos.length !== cargoAtual.digitos) {
+        visor.mostrarMensagem(
+            "Digite o número completo antes de confirmar.", true
+        );
+        return;
+    }
+
+    const numero = estado.votoBranco
+        ? null
+        : estado.digitos.join("");
+
+    estado.processando = true;
+
+    try {
+        obterContextoAudio();
+
+        const resultado = await Api.enviarVoto(cargoAtual.nome, numero);
+
+        if (!resultado.enviado) {
+            visor.mostrarStatusServidor(Api.online);
+
+            if (!Api.online || resultado.status === 409) {
+                estado.pronta = false;
+
+                visor.mostrarMensagem(
+                    "Não foi possível confirmar o voto. Atualize a página.", true
+                );
+            } else {
+                visor.mostrarMensagem(
+                    "Voto não aceito pelo servidor. Tente novamente.", true
+                );
+            }
+
+            return;
+        }
+
+        avancarCargoOuFinalizar();
+        emitirSomConfirmacao();
+
+        console.log("Voto registrado pelo Java: " + cargoAtual.nome);
+
+    } finally {
+        estado.processando = false;
+    }
+}
+
+// Busca o candidato na lista recebida do Java
+function localizarCandidato() {
+    const cargoAtual = CARGOS[estado.indiceCargo];
+
+    if (estado.digitos.length < cargoAtual.digitos) {
+        return null;
+    }
+
+    const numero = estado.digitos.join("");
+    const candidatos = window.CANDIDATOS_ATIVOS[cargoAtual.nome] || {};
+
+    return candidatos[numero] || null;
+}
+
+// Avança para o próximo cargo
+function avancarCargoOuFinalizar() {
+    estado.indiceCargo++;
+    estado.digitos = [];
+    estado.votoBranco = false;
+    estado.candidato = null;
+
+    if (estado.indiceCargo >= CARGOS.length) {
+        finalizarSessao();
+    } else {
+        atualizarTela();
+    }
+}
+
+// Exibe a tela final
 function finalizarSessao() {
-  estado.finalizada = true;
-  document.getElementById("tela-fim").hidden = false;
+    estado.finalizada = true;
+    document.getElementById("tela-fim").hidden = false;
 }
 
-/** Reinicia a sessão para um novo eleitor. */
-function reiniciarSessao() {
-  estado.indiceCargo = 0;
-  estado.digitos = [];
-  estado.votoBranco = false;
-  estado.candidato = null;
-  estado.votosDaSessao = [];
-  estado.finalizada = false;
-  document.getElementById("tela-fim").hidden = true;
-  atualizarTela();
+// Reinicia a votação no Java e no navegador
+async function reiniciarSessao() {
+    if (estado.processando) return;
+
+    estado.processando = true;
+
+    try {
+        const reiniciou = await Api.reiniciarVotacao();
+
+        if (!reiniciou) {
+            alert("Não foi possível reiniciar a votação.");
+            return;
+        }
+
+        estado.pronta = await Api.carregarCandidatos();
+
+        if (!estado.pronta) {
+            alert("Não foi possível carregar os candidatos.");
+            return;
+        }
+
+        estado.indiceCargo = 0;
+        estado.digitos = [];
+        estado.votoBranco = false;
+        estado.candidato = null;
+        estado.finalizada = false;
+
+        document.getElementById("tela-fim").hidden = true;
+
+        visor.mostrarStatusServidor(true);
+
+        atualizarTela();
+
+    } finally {
+        estado.processando = false;
+    }
 }
 
-/* ============================================================
-   ATUALIZAÇÃO DA TELA E SOM
-   ============================================================ */
-
-/** Re-renderiza o visor. As mensagens agora vêm da política do visor (polimorfismo). */
+// Atualiza as informações do visor
 function atualizarTela() {
-  const cargoAtual = CARGOS[estado.indiceCargo];
-  visor.renderizar({
-    cargoAtual: cargoAtual,
-    digitos: estado.digitos,
-    candidato: estado.candidato,
-    votoBranco: estado.votoBranco,
-    numeroInvalido: estado.digitos.length === cargoAtual.digitos && estado.candidato === null
-  });
+    if (estado.finalizada) return;
+
+    const cargoAtual = CARGOS[estado.indiceCargo];
+
+    visor.renderizar({
+        cargoAtual: cargoAtual,
+        digitos: estado.digitos,
+        candidato: estado.candidato,
+        votoBranco: estado.votoBranco,
+        numeroInvalido:
+            estado.digitos.length === cargoAtual.digitos &&
+            estado.candidato === null
+    });
 }
 
-/**
- * Emite o som de confirmação da urna via Web Audio API.
- * Dois bipes sintetizados (sem arquivo de áudio externo):
- * primeiro grave, depois agudo — parecido com o "tch-tch" da urna real.
- */
+// Som de confirmação da urna
 function emitirSomConfirmacao() {
-  const contexto = obterContextoAudio();
-  if (!contexto) return;
+    const contexto = obterContextoAudio();
 
-  const agora = contexto.currentTime;
-  tocarBipe(contexto, agora,        620, 0.12);  // primeiro bipe
-  tocarBipe(contexto, agora + 0.14, 940, 0.18);  // segundo bipe, mais agudo
+    if (!contexto) return;
+
+    const agora = contexto.currentTime;
+
+    tocarBipe(contexto, agora, 620, 0.12);
+    tocarBipe(contexto, agora + 0.14, 940, 0.18);
 }
 
-/** Cria/reusa o AudioContext (deve ser criado após gesto do usuário). */
 function obterContextoAudio() {
-  if (!window.AudioContext && !window.webkitAudioContext) return null;
-  if (!window.__urnaAudioContext) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    window.__urnaAudioContext = new Ctx();
-  }
-  if (window.__urnaAudioContext.state === "suspended") {
-    window.__urnaAudioContext.resume();
-  }
-  return window.__urnaAudioContext;
+    if (!window.AudioContext && !window.webkitAudioContext) {
+        return null;
+    }
+
+    if (!window.__urnaAudioContext) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        window.__urnaAudioContext = new Ctx();
+    }
+
+    if (window.__urnaAudioContext.state === "suspended") {
+        window.__urnaAudioContext.resume();
+    }
+
+    return window.__urnaAudioContext;
 }
 
-/** Toca um único bipe (oscilador + envelope de ganho). */
 function tocarBipe(contexto, inicio, frequencia, duracao) {
-  const oscilador = contexto.createOscillator();
-  const ganho = contexto.createGain();
+    const oscilador = contexto.createOscillator();
+    const ganho = contexto.createGain();
 
-  oscilador.type = "square";              // timbre seco, tipo "bipe" de máquina
-  oscilador.frequency.value = frequencia;
+    oscilador.type = "square";
+    oscilador.frequency.value = frequencia;
 
-  // Envelope: ataque instantâneo, decaimento suave (evita estalo)
-  ganho.gain.setValueAtTime(0.0001, inicio);
-  ganho.gain.exponentialRampToValueAtTime(0.25, inicio + 0.01);
-  ganho.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao);
+    ganho.gain.setValueAtTime(0.0001, inicio);
+    ganho.gain.exponentialRampToValueAtTime(0.25, inicio + 0.01);
+    ganho.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao);
 
-  oscilador.connect(ganho).connect(contexto.destination);
-  oscilador.start(inicio);
-  oscilador.stop(inicio + duracao + 0.02);
+    oscilador.connect(ganho).connect(contexto.destination);
+
+    oscilador.start(inicio);
+    oscilador.stop(inicio + duracao + 0.02);
 }
 
-/* ============================================================
-   INICIALIZAÇÃO
-   ============================================================ */
+// Inicialização da urna
+async function iniciar() {
+    atualizarTela();
 
-// Botão de reinício da tela final
-document.getElementById("botao-reiniciar").addEventListener("click", reiniciarSessao);
+    estado.processando = true;
 
-// Alternar o modo realista re-renderiza o visor na hora
-document.getElementById("toggle-realista").addEventListener("change", atualizarTela);
+    try {
+        const online = await Api.carregarCandidatos();
 
-// Exibe, no console, quantos votos de teste já foram gravados em sessões passadas
-const votosAnteriores = carregarHistoricoTeste().length;
-if (votosAnteriores > 0) {
-  console.info(`[URNa] ${votosAnteriores} voto(s) de teste gravado(s) em sessões anteriores (localStorage).`);
+        visor.mostrarStatusServidor(online);
+
+        if (!online) {
+            visor.mostrarMensagem(
+                "Servidor Java indisponível.", true
+            );
+            return;
+        }
+
+        estado.pronta = await Api.reiniciarVotacao();
+
+        if (!estado.pronta) {
+            visor.mostrarMensagem(
+                "Não foi possível iniciar a votação.", true
+            );
+            return;
+        }
+
+        atualizarTela();
+
+    } finally {
+        estado.processando = false;
+    }
 }
 
-// Primeira renderização: a urna já nasce pronta (com os dados mock) ...
-atualizarTela();
+document.getElementById("botao-reiniciar")
+    .addEventListener("click", reiniciarSessao);
 
-// MELHORIA FASE 4: ... e em seguida tenta usar os candidatos do servidor Java.
-// Se estiver offline, permanece nos dados mock (fallback só para demonstração).
-Api.carregarCandidatos().then((online) => {
-  visor.mostrarStatusServidor(online);
-  atualizarTela();
-});
+document.getElementById("toggle-realista")
+    .addEventListener("change", atualizarTela);
+
+iniciar();
