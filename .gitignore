@@ -1,2 +1,7 @@
 target/
 *.class
+# Python
+.env
+.venv/
+__pycache__/
+*.pyc
