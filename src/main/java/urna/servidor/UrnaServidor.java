@@ -1,12 +1,10 @@
 
 package urna.servidor;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-
 import com.sun.net.httpserver.HttpServer;
-
+import java.net.InetSocketAddress;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import urna.controladores.UrnaControlador;
 import urna.modelos.Candidato;
 
@@ -16,8 +14,14 @@ public class UrnaServidor {
 
     public void iniciar() throws IOException {
 
+        int porta = 8080;
+
+        if (System.getenv("PORT") != null) {
+            porta = Integer.parseInt(System.getenv("PORT"));
+        }
+
         HttpServer servidor = HttpServer.create(
-            new InetSocketAddress("127.0.0.1", 8080), 0
+            new InetSocketAddress("0.0.0.0", porta), 0
         );
 
         // Disponibiliza os candidatos
@@ -188,8 +192,24 @@ public class UrnaServidor {
             requisicao.close();
         });
 
+        // Verifica se o servidor está online
+        servidor.createContext("/", requisicao -> {
+
+            String resposta = "Servidor Java do Urna Cidada online!";
+
+            byte[] dados = resposta.getBytes(StandardCharsets.UTF_8);
+
+            requisicao.getResponseHeaders().set(
+                "Content-Type", "text/plain; charset=UTF-8"
+            );
+
+            requisicao.sendResponseHeaders(200, dados.length);
+            requisicao.getResponseBody().write(dados);
+            requisicao.close();
+        });
+
         servidor.start();
 
-        System.out.println("Servidor iniciado na porta 8080.");
+        System.out.println("Servidor iniciado na porta " + porta);
     }
 }
