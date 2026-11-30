@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Combate à desinformação | Urna Cidadã</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="icon" href="img/logo-urna.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="container navegacao">
+            <a href="index.html">
+                <img class="logo" src="img/logo-urna.png" alt="Urna Cidadã">
+            </a>
+
+            <div class="links">
+                <a href="index.html">Início</a>
+                <a href="simulador.html">Simulador</a>
+                <a href="cargos.html">Cargos políticos</a>
+                <a class="ativo" href="educativo.html">Desinformação</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="cabecalho-pagina">
+
+            <a class="voltar" href="index.html">
+                ← Voltar ao início
+            </a>
+
+            <span class="etiqueta vermelho">
+                Informação e cidadania
+            </span>
+
+            <h1>Informação é poder.</h1>
+
+            <p>
+                Aprenda a identificar notícias falsas, verificar informações
+                e tomar decisões conscientes durante as eleições.
+            </p>
+
+        </section>
+
+        <!-- Vídeo e assistente educativo -->
+
+        <section class="area-educativa">
+
+            <article class="painel-educativo">
+
+                <div class="titulo-painel">
+                    <div class="card-icone vermelho">
+                        <span class="material-symbols-outlined">
+                            play_circle
+                        </span>
+                    </div>
+
+                    <div>
+                        <h2>Aprenda com nosso vídeo</h2>
+                        <p>Educação eleitoral na prática.</p>
+                    </div>
+                </div>
+
+                <!-- Espaço reservado para o YouTube -->
+
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <span class="material-symbols-outlined">
+                            play_circle
+                        </span>
+                        <p>Vídeo educativo em breve</p>
+                    </div>
+                </div>
+
+                <h3>Desinformação e democracia</h3>
+
+                <p class="descricao-video">
+                    Entenda como informações falsas podem influenciar
+                    suas decisões e descubra como se proteger.
+                </p>
+
+            </article>
+
+            <!-- Interface do chatbot -->
+
+            <article class="painel-educativo chatbot">
+
+                <div class="titulo-painel">
+                    <div class="card-icone azul">
+                        <span class="material-symbols-outlined">
+                            smart_toy
+                        </span>
+                    </div>
+
+                    <div>
+                        <h2>Assistente Cidadão</h2>
+                        <p>Seu guia sobre eleições e cidadania.</p>
+                    </div>
+                </div>
+
+                <div class="chat-mensagens" id="chat-mensagens">
+
+                    <div class="mensagem assistente">
+                        Olá! Sou o Assistente Cidadão.
+                        Em breve, poderei ajudar você a entender
+                        melhor as eleições e a cidadania.
+                    </div>
+
+                </div>
+
+                <div class="perguntas-rapidas">
+
+                    <button type="button" disabled>
+                        O que faz um senador?
+                    </button>
+
+                    <button type="button" disabled>
+                        Como identificar fake news?
+                    </button>
+
+                    <button type="button" disabled>
+                        O que é voto nulo?
+                    </button>
+
+                </div>
+
+                <div class="chat-entrada">
+
+                    <input
+                        type="text"
+                        id="pergunta"
+                        aria-label="Pergunta para o assistente"
+                        placeholder="Assistente em desenvolvimento..."
+                        disabled
+                    >
+
+                    <button
+                        id="enviar"
+                        type="button"
+                        aria-label="Enviar pergunta"
+                        disabled
+                    >
+                        <span class="material-symbols-outlined">
+                            send
+                        </span>
+                    </button>
+
+                </div>
+
+                <p class="aviso-chat">
+                    Assistente educativo e apartidário.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Conteúdo educativo -->
+
+        <section class="modulos">
+
+            <div class="titulo-secao">
+                <span class="etiqueta azul">Conhecimento essencial</span>
+                <h2>Antes de compartilhar, verifique.</h2>
+                <p>Pequenas atitudes ajudam a combater a desinformação.</p>
+            </div>
+
+            <div class="cards">
+
+                <article class="card">
+                    <div class="card-icone azul">
+                        <span class="material-symbols-outlined">
+                            fact_check
+                        </span>
+                    </div>
+
+                    <h3>Verifique a fonte</h3>
+
+                    <p>
+                        Confira quem publicou a informação,
+                        a data da publicação e se existem
+                        outras fontes confiáveis confirmando a notícia.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icone vermelho">
+                        <span class="material-symbols-outlined">
+                            warning
+                        </span>
+                    </div>
+
+                    <h3>Desconfie de manchetes</h3>
+
+                    <p>
+                        Títulos alarmantes e mensagens que incentivam
+                        compartilhamentos imediatos podem ser sinais
+                        de conteúdo enganoso.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icone verde">
+                        <span class="material-symbols-outlined">
+                            verified_user
+                        </span>
+                    </div>
+
+                    <h3>Consulte fontes oficiais</h3>
+
+                    <p>
+                        Busque informações eleitorais diretamente
+                        nos canais oficiais da Justiça Eleitoral.
+                    </p>
+
+                    <a href="https://www.tse.jus.br/"
+                       target="_blank"
+                       rel="noopener">
+                        Acessar o TSE →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icone vermelho">
+                        <span class="material-symbols-outlined">
+                            videocam
+                        </span>
+                    </div>
+
+                    <h3>Cuidado com deepfakes</h3>
+
+                    <p>
+                        Imagens, vídeos e áudios podem ser manipulados
+                        por inteligência artificial. Verifique sua
+                        origem antes de acreditar ou compartilhar.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icone azul">
+                        <span class="material-symbols-outlined">
+                            search
+                        </span>
+                    </div>
+
+                    <h3>Leia além do título</h3>
+
+                    <p>
+                        Leia o conteúdo completo e procure compreender
+                        o contexto antes de tirar conclusões.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icone verde">
+                        <span class="material-symbols-outlined">
+                            share
+                        </span>
+                    </div>
+
+                    <h3>Compartilhe com responsabilidade</h3>
+
+                    <p>
+                        Na dúvida, não compartilhe. Procure confirmar
+                        a informação antes de encaminhá-la.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="sobre">
+
+            <span class="material-symbols-outlined">shield</span>
+
+            <div>
+                <h2>Uma democracia bem informada.</h2>
+                <p>
+                    Combater a desinformação é uma responsabilidade
+                    coletiva. Informação confiável fortalece a cidadania.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container rodape">
+            <img class="logo" src="img/logo-urna.png" alt="Urna Cidadã">
+            <p>© 2026 Urna Cidadã · Educação e cidadania.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
