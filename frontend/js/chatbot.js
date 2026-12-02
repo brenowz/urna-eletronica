@@ -1,7 +1,7 @@
 
 // Comunicação com o chatbot Python
 
-const API_CHATBOT = "http://127.0.0.1:5000/chat";
+const API_CHATBOT = "https://urna-cidada-chatbot.onrender.com/chat";
 
 const campoPergunta = document.getElementById("pergunta");
 const botaoEnviar = document.getElementById("enviar");
