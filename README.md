@@ -114,10 +114,6 @@ Em seguida, execute o servidor:
 java "-Dfile.encoding=UTF-8" -cp target/classes urna.Main
 ```
 
-O servidor estará disponível em:
-
-http://localhost:8080
-
 ### 4. Executar o Backend Python
 
 Acesse a pasta do chatbot:
