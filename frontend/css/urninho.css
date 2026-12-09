@@ -1,0 +1,298 @@
+
+/* ==================================================
+   URNA CIDADÃ — ASSISTENTE URNINHO
+   ================================================== */
+
+/* Página educativa */
+
+.pagina-educativa {
+    background: var(--institucional-fundo);
+    color: var(--institucional-texto);
+}
+
+.pagina-educativa .cabecalho-pagina h1 {
+    color: var(--institucional-marinho);
+}
+
+.pagina-educativa .cabecalho-pagina .etiqueta {
+    border-radius: 4px;
+}
+
+/* Painel do assistente */
+
+.painel-educativo.urninho {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--institucional-borda);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 8px #0F294209;
+}
+
+/* Cabeçalho institucional */
+
+.urninho-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #0F2942;
+    color: white;
+    padding: 20px;
+    border-bottom: 3px solid #15803D;
+}
+
+/* Avatar */
+
+.urninho-avatar {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #FFFFFF0D;
+    border: 1px solid #FFFFFF26;
+    border-radius: 50%;
+    padding: 7px;
+}
+
+.urninho-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Identidade do assistente */
+
+.urninho-identidade {
+    min-width: 0;
+}
+
+.urninho-identidade h2 {
+    font-family: "Outfit", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+}
+
+.urninho-identidade p {
+    font-size: 13px;
+    color: #CBD5E1;
+    margin-top: 4px;
+}
+
+.urninho-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #CBD5E1;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.urninho-indicador {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #4ADE80;
+}
+
+/* Corpo do chatbot */
+
+.urninho-corpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+    min-width: 0;
+}
+
+/* Área de mensagens */
+
+.urninho .chat-mensagens {
+    height: 250px;
+    overflow-y: auto;
+    background: #F4F6F8;
+    border: 1px solid #D8DEE4;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+}
+
+/* Balões de conversa */
+
+.urninho .mensagem {
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 13px 15px;
+    max-width: 94%;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Mensagens do Urninho */
+
+.urninho .mensagem.assistente {
+    background: white;
+    color: #0F2942;
+    border: 1px solid #D8DEE4;
+    border-left: 3px solid #15803D;
+    border-radius: 4px 10px 10px 10px;
+    box-shadow: 0 2px 4px #0F294205;
+}
+
+/* Mensagens do usuário */
+
+.urninho .mensagem.usuario {
+    background: #0F2942;
+    color: white;
+    border-radius: 10px 4px 10px 10px;
+    margin-left: auto;
+}
+
+/* Sugestões de perguntas */
+
+.urninho-sugestoes {
+    color: #5A6A7E;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.urninho .perguntas-rapidas {
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.urninho .perguntas-rapidas button {
+    background: white;
+    color: #0F2942;
+    border: 1px solid #D8DEE4;
+    border-radius: 5px;
+    padding: 8px 11px;
+    font-size: 11px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.urninho .perguntas-rapidas button:hover:not(:disabled) {
+    background: #E8F5EC;
+    color: #15803D;
+    border-color: #15803D;
+}
+
+/* Campo de pergunta */
+
+.urninho .chat-entrada {
+    border-top: 1px solid #D8DEE4;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.urninho .chat-entrada input {
+    border: 1px solid #D8DEE4;
+    border-radius: 6px;
+    background: white;
+    color: #0F2942;
+    font-size: 12px;
+    padding: 12px;
+}
+
+.urninho .chat-entrada input:focus {
+    outline: 2px solid #15803D;
+    outline-offset: 1px;
+}
+
+.urninho .chat-entrada button {
+    width: 46px;
+    min-height: 44px;
+    background: #15803D;
+    color: white;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.urninho .chat-entrada button:hover:not(:disabled) {
+    background: #166534;
+}
+
+.urninho button:focus-visible {
+    outline: 2px solid #1351B4;
+    outline-offset: 2px;
+}
+
+/* Aviso sobre inteligência artificial */
+
+.urninho .aviso-chat {
+    color: #5A6A7E;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .urninho-cabecalho {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .urninho-avatar {
+        width: 70px;
+        height: 70px;
+    }
+
+    .urninho-identidade h2 {
+        font-size: 24px;
+    }
+
+    .urninho-corpo {
+        padding: 16px;
+    }
+
+    .urninho .chat-mensagens {
+        height: 280px;
+        padding: 12px;
+    }
+
+    .urninho .mensagem {
+        font-size: 13px;
+        max-width: 96%;
+    }
+
+    .urninho .chat-entrada input {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .urninho-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .urninho-identidade h2 {
+        font-size: 22px;
+    }
+
+    .urninho-identificacao {
+        font-size: 9px;
+    }
+
+    .urninho-corpo {
+        padding: 12px;
+    }
+
+}

@@ -1,4 +1,5 @@
 
+// Urninho - Assistente Cidadão
 // Comunicação com o chatbot Python
 
 const API_CHATBOT = "https://urna-cidada-chatbot.onrender.com/chat";
@@ -54,10 +55,11 @@ async function enviarPergunta(texto) {
     bloquearControles(true);
 
     const carregando = adicionarMensagem(
-        "Pensando...", "assistente"
+        "Urninho está pensando...", "assistente"
     );
 
     try {
+
         const resposta = await fetch(API_CHATBOT, {
             method: "POST",
             headers: {
@@ -74,7 +76,7 @@ async function enviarPergunta(texto) {
     } catch (erro) {
 
         carregando.textContent =
-            "Não foi possível conectar ao assistente. Tente novamente.";
+            "Não consegui me conectar agora. Tente novamente em instantes.";
 
     } finally {
 
@@ -105,15 +107,15 @@ perguntasRapidas.forEach(botao => {
     });
 });
 
-// Inicialização do assistente
+// Inicialização do Urninho
 mensagens.innerHTML = "";
 
 adicionarMensagem(
-    "Olá! Sou o Assistente Cidadão. Posso ajudar você a entender eleições, cargos políticos, democracia e desinformação. O que gostaria de aprender?",
+    "Olá! Eu sou o Urninho, seu Assistente Cidadão! 🤖\n\nEstou aqui para ajudar você a entender eleições, cargos políticos, democracia e desinformação.\n\nVamos aprender juntos? Envie sua pergunta ou escolha uma das sugestões abaixo.",
     "assistente"
 );
 
-campoPergunta.placeholder = "Digite sua pergunta...";
+campoPergunta.placeholder = "Converse com o Urninho...";
 campoPergunta.maxLength = 500;
 
 bloquearControles(false);

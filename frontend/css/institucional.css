@@ -1,0 +1,554 @@
+
+/* ==================================================
+   URNA CIDADÃ — IDENTIDADE VISUAL INSTITUCIONAL
+   ================================================== */
+
+:root {
+    --institucional-marinho: #0F2942;
+    --institucional-azul: #1351B4;
+    --institucional-verde: #15803D;
+    --institucional-fundo: #F4F6F8;
+    --institucional-borda: #D8DEE4;
+    --institucional-texto: #1E293B;
+    --institucional-cinza: #5A6A7E;
+}
+
+/* ==================================================
+   PÁGINA INICIAL
+   ================================================== */
+
+.pagina-inicial {
+    background: var(--institucional-fundo);
+    color: var(--institucional-texto);
+}
+
+/* Hero institucional */
+
+.hero-institucional {
+    background: var(--institucional-marinho);
+    color: white;
+}
+
+.hero-institucional .hero {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    padding: 65px 0;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    color: #CBD5E1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-institucional h1 {
+    font-size: clamp(34px, 4.2vw, 58px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: white;
+}
+
+.hero-institucional h1 span {
+    color: white;
+}
+
+.hero-institucional .hero-texto > p {
+    color: #CBD5E1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Botões */
+
+.hero-institucional .botao {
+    border-radius: 6px;
+    padding: 14px 22px;
+}
+
+.hero-institucional .principal {
+    background: var(--institucional-verde);
+    color: white;
+}
+
+.hero-institucional .principal:hover {
+    background: #166534;
+}
+
+.hero-institucional .secundario {
+    background: transparent;
+    color: white;
+    border: 1px solid #FFFFFF66;
+}
+
+.hero-institucional .secundario:hover {
+    background: #FFFFFF12;
+    border-color: white;
+}
+
+.hero-institucional .beneficios {
+    color: #CBD5E1;
+}
+
+/* Fotografia editorial */
+
+.hero-fotografia {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.hero-fotografia img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    border: 1px solid #FFFFFF30;
+    box-shadow: 0 8px 24px #00000030;
+}
+
+.hero-fotografia figcaption {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #CBD5E1;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.hero-fotografia figcaption .material-symbols-outlined {
+    font-size: 16px;
+    color: #94A3B8;
+    margin-top: 2px;
+}
+
+.hero-fotografia figcaption small {
+    display: block;
+    font-size: 10px;
+    color: #94A3B8;
+    margin-top: 3px;
+}
+
+/* Módulos educacionais */
+
+.pagina-inicial .modulos {
+    padding: 48px 0;
+}
+
+.pagina-inicial .titulo-secao h2 {
+    color: var(--institucional-marinho);
+}
+
+.pagina-inicial .titulo-secao p {
+    color: var(--institucional-cinza);
+}
+
+/* Cards institucionais */
+
+.pagina-inicial .card {
+    border: 1px solid var(--institucional-borda);
+    border-top: 3px solid var(--institucional-verde);
+    border-radius: 8px;
+    padding: 26px;
+    box-shadow: 0 2px 6px #0F294209;
+}
+
+.pagina-inicial .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #0F294212;
+}
+
+.pagina-inicial .card h3 {
+    font-size: 23px;
+    color: var(--institucional-marinho);
+}
+
+.pagina-inicial .card-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.pagina-inicial .card a {
+    width: 100%;
+    border-top: 1px solid var(--institucional-borda);
+    padding-top: 16px;
+    color: var(--institucional-azul);
+}
+
+.pagina-inicial .etiqueta {
+    border-radius: 4px;
+}
+
+/* Sobre o projeto */
+
+.pagina-inicial .sobre {
+    background: white;
+    border: 1px solid var(--institucional-borda);
+    border-left: 4px solid var(--institucional-azul);
+    border-radius: 8px;
+}
+
+.pagina-inicial .sobre h2 {
+    color: var(--institucional-marinho);
+}
+
+/* ==================================================
+   GUIA DE CARGOS POLÍTICOS
+   ================================================== */
+
+.pagina-cargos {
+    background: var(--institucional-fundo);
+    color: var(--institucional-texto);
+}
+
+.pagina-cargos .cabecalho-pagina {
+    padding: 40px 0;
+}
+
+.pagina-cargos .cabecalho-pagina h1 {
+    color: var(--institucional-marinho);
+}
+
+.pagina-cargos .cabecalho-pagina p {
+    color: var(--institucional-cinza);
+}
+
+.pagina-cargos .etiqueta {
+    border-radius: 4px;
+}
+
+/* Navegação entre as esferas */
+
+.pagina-cargos .filtros {
+    gap: 10px;
+}
+
+.pagina-cargos .filtros a {
+    background: white;
+    color: var(--institucional-marinho);
+    border: 1px solid var(--institucional-borda);
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.pagina-cargos .filtros a:hover {
+    background: var(--institucional-marinho);
+    border-color: var(--institucional-marinho);
+    color: white;
+}
+
+/* Banners panorâmicos */
+
+.pagina-cargos .esfera {
+    margin-bottom: 48px;
+    scroll-margin-top: 25px;
+}
+
+.banner-esfera {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--institucional-marinho);
+    margin-bottom: 22px;
+}
+
+.banner-esfera img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Camada escura para leitura dos títulos */
+
+.banner-esfera::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 41, 66, 0.96) 0%,
+        rgba(15, 41, 66, 0.84) 30%,
+        rgba(15, 41, 66, 0.30) 70%,
+        rgba(15, 41, 66, 0.10) 100%
+    );
+    pointer-events: none;
+}
+
+.banner-esfera figcaption {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 26px 32px;
+    color: white;
+}
+
+.banner-rotulo {
+    color: #CBD5E1;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.banner-esfera h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.banner-esfera p {
+    color: #E2E8F0;
+    font-size: 13px;
+}
+
+/* Enquadramento das fotografias */
+
+#federal .banner-esfera img {
+    object-position: center 50%;
+}
+
+#estadual .banner-esfera img {
+    object-position: center 40%;
+}
+
+#municipal .banner-esfera img {
+    object-position: center 50%;
+}
+
+/* Cards de cargos políticos */
+
+.pagina-cargos .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pagina-cargos .card-cargo {
+    padding: 24px;
+    border: 1px solid var(--institucional-borda);
+    border-top: 3px solid var(--institucional-azul);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px #0F294209;
+}
+
+.pagina-cargos #estadual .card-cargo {
+    border-top-color: #DC2626;
+}
+
+.pagina-cargos #municipal .card-cargo {
+    border-top-color: var(--institucional-verde);
+}
+
+.pagina-cargos #municipal .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pagina-cargos .card-cargo h3 {
+    color: var(--institucional-marinho);
+    font-size: 23px;
+    margin: 18px 0 14px;
+}
+
+.pagina-cargos .card-cargo p {
+    color: var(--institucional-cinza);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.pagina-cargos .card-cargo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #0F294212;
+}
+
+/* Informações dos mandatos */
+
+.pagina-cargos .dados-cargo {
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.pagina-cargos .dados-cargo span {
+    background: var(--institucional-fundo);
+    border: 1px solid var(--institucional-borda);
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Chamada para o simulador */
+
+.pagina-cargos .sobre {
+    background: var(--institucional-marinho);
+    color: white;
+    border-radius: 8px;
+    border-left: 4px solid var(--institucional-verde);
+}
+
+.pagina-cargos .sobre > .material-symbols-outlined {
+    color: #CBD5E1;
+}
+
+.pagina-cargos .sobre p {
+    color: #CBD5E1;
+}
+
+.pagina-cargos .sobre .principal {
+    background: var(--institucional-verde);
+    border-radius: 6px;
+}
+
+.pagina-cargos .sobre .principal:hover {
+    background: #166534;
+}
+
+/* Referências */
+
+.pagina-cargos .fontes {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--institucional-cinza);
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 1100px) {
+
+    .pagina-cargos .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .hero-institucional .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 0;
+    }
+
+    .hero-fotografia {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    /* Página inicial */
+
+    .hero-institucional h1 {
+        font-size: 38px;
+    }
+
+    .hero-institucional .hero-texto > p {
+        font-size: 15px;
+    }
+
+    .hero-institucional .acoes {
+        flex-direction: column;
+    }
+
+    .hero-institucional .beneficios {
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .hero-fotografia figcaption {
+        font-size: 11px;
+    }
+
+    .pagina-inicial .modulos {
+        padding: 32px 0;
+    }
+
+    .pagina-inicial .card {
+        padding: 22px;
+    }
+
+    /* Guia de cargos */
+
+    .pagina-cargos .cabecalho-pagina {
+        padding: 30px 0;
+    }
+
+    .banner-esfera {
+        height: 165px;
+        margin-bottom: 16px;
+    }
+
+    .banner-esfera figcaption {
+        padding: 20px;
+    }
+
+    .banner-esfera h2 {
+        font-size: 25px;
+    }
+
+    .banner-esfera p {
+        font-size: 12px;
+        max-width: 280px;
+    }
+
+    .banner-rotulo {
+        font-size: 10px;
+    }
+
+    .banner-esfera::after {
+        background: linear-gradient(
+            90deg,
+            rgba(15, 41, 66, 0.96),
+            rgba(15, 41, 66, 0.60)
+        );
+    }
+
+    .pagina-cargos .cards,
+    .pagina-cargos #municipal .cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pagina-cargos .card-cargo {
+        padding: 22px;
+    }
+
+    .pagina-cargos .card-cargo h3 {
+        font-size: 22px;
+    }
+
+    .pagina-cargos .esfera {
+        margin-bottom: 35px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .hero-institucional h1 {
+        font-size: 32px;
+    }
+
+    .banner-esfera h2 {
+        font-size: 22px;
+    }
+
+}

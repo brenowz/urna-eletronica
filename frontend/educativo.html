@@ -8,16 +8,20 @@
     <title>Combate à desinformação | Urna Cidadã</title>
 
     <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/institucional.css">
+    <link rel="stylesheet" href="css/urninho.css">
     <link rel="icon" href="img/logo-urna.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
 </head>
-<body>
+
+<body class="pagina-educativa">
 
     <header>
         <nav class="container navegacao">
+
             <a href="index.html">
                 <img class="logo" src="img/logo-urna.png" alt="Urna Cidadã">
             </a>
@@ -28,10 +32,13 @@
                 <a href="cargos.html">Cargos políticos</a>
                 <a class="ativo" href="educativo.html">Desinformação</a>
             </div>
+
         </nav>
     </header>
 
     <main class="container">
+
+        <!-- Apresentação -->
 
         <section class="cabecalho-pagina">
 
@@ -59,6 +66,7 @@
             <article class="painel-educativo">
 
                 <div class="titulo-painel">
+
                     <div class="card-icone vermelho">
                         <span class="material-symbols-outlined">
                             play_circle
@@ -69,9 +77,11 @@
                         <h2>Aprenda com nosso vídeo</h2>
                         <p>Educação eleitoral na prática.</p>
                     </div>
+
                 </div>
 
                 <div class="video-container">
+
                     <iframe
                         src="https://www.youtube.com/embed/pV4JzZ6FbRw"
                         title="Urna Cidadã - Vídeo educativo"
@@ -79,6 +89,7 @@
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
                     </iframe>
+
                 </div>
 
                 <h3>Desinformação e democracia</h3>
@@ -90,80 +101,102 @@
 
             </article>
 
-            <!-- Chatbot educativo -->
+            <!-- Urninho - Assistente Cidadão -->
 
-            <article class="painel-educativo chatbot">
+            <article class="painel-educativo chatbot urninho">
 
-                <div class="titulo-painel">
-                    <div class="card-icone azul">
-                        <span class="material-symbols-outlined">
-                            smart_toy
+                <div class="urninho-cabecalho">
+
+                    <div class="urninho-avatar">
+
+                        <img
+                            src="img/institucional/urninho.webp"
+                            alt="Urninho, mascote do Urna Cidadã"
+                        >
+
+                    </div>
+
+                    <div class="urninho-identidade">
+
+                        <h2>Urninho</h2>
+
+                        <p>Assistente Cidadão</p>
+
+                        <span class="urninho-identificacao">
+                            <span class="urninho-indicador"></span>
+                            Inteligência artificial educativa
                         </span>
-                    </div>
 
-                    <div>
-                        <h2>Assistente Cidadão</h2>
-                        <p>Seu guia sobre eleições e cidadania.</p>
-                    </div>
-                </div>
-
-                <div class="chat-mensagens"
-                     id="chat-mensagens"
-                     role="log"
-                     aria-live="polite">
-
-                    <div class="mensagem assistente">
-                        Iniciando o Assistente Cidadão...
                     </div>
 
                 </div>
 
-                <div class="perguntas-rapidas">
+                <div class="urninho-corpo">
 
-                    <button type="button" disabled>
-                        O que faz um senador?
-                    </button>
+                    <div class="chat-mensagens"
+                         id="chat-mensagens"
+                         role="log"
+                         aria-live="polite"
+                         aria-label="Conversa com o Urninho">
 
-                    <button type="button" disabled>
-                        Como identificar fake news?
-                    </button>
+                        <div class="mensagem assistente">
+                            Iniciando o Urninho...
+                        </div>
 
-                    <button type="button" disabled>
-                        O que é voto nulo?
-                    </button>
+                    </div>
+
+                    <p class="urninho-sugestoes">
+                        Sugestões de perguntas
+                    </p>
+
+                    <div class="perguntas-rapidas">
+
+                        <button type="button" disabled>
+                            O que faz um senador?
+                        </button>
+
+                        <button type="button" disabled>
+                            Como identificar fake news?
+                        </button>
+
+                        <button type="button" disabled>
+                            O que é voto nulo?
+                        </button>
+
+                    </div>
+
+                    <div class="chat-entrada">
+
+                        <input
+                            type="text"
+                            id="pergunta"
+                            aria-label="Pergunta para o Urninho"
+                            placeholder="Converse com o Urninho..."
+                            maxlength="500"
+                            autocomplete="off"
+                            disabled
+                        >
+
+                        <button
+                            id="enviar"
+                            type="button"
+                            aria-label="Enviar pergunta"
+                            disabled
+                        >
+                            <span class="material-symbols-outlined">
+                                send
+                            </span>
+                        </button>
+
+                    </div>
+
+                    <p class="aviso-chat">
+                        Assistente educativo e apartidário.
+                        Desenvolvido com inteligência artificial.
+                        As respostas podem conter erros.
+                    </p>
 
                 </div>
-
-                <div class="chat-entrada">
-
-                    <input
-                        type="text"
-                        id="pergunta"
-                        aria-label="Pergunta para o assistente"
-                        placeholder="Digite sua pergunta..."
-                        maxlength="500"
-                        autocomplete="off"
-                        disabled
-                    >
-
-                    <button
-                        id="enviar"
-                        type="button"
-                        aria-label="Enviar pergunta"
-                        disabled
-                    >
-                        <span class="material-symbols-outlined">
-                            send
-                        </span>
-                    </button>
-
-                </div>
-
-                <p class="aviso-chat">
-                    Assistente educativo e apartidário, 
-                    desenvolvido com inteligência artificial.
-                    As respostas podem conter erros.
-                </p>
 
             </article>
 
@@ -174,14 +207,23 @@
         <section class="modulos">
 
             <div class="titulo-secao">
-                <span class="etiqueta azul">Conhecimento essencial</span>
+
+                <span class="etiqueta azul">
+                    Conhecimento essencial
+                </span>
+
                 <h2>Antes de compartilhar, verifique.</h2>
-                <p>Pequenas atitudes ajudam a combater a desinformação.</p>
+
+                <p>
+                    Pequenas atitudes ajudam a combater a desinformação.
+                </p>
+
             </div>
 
             <div class="cards">
 
                 <article class="card">
+
                     <div class="card-icone azul">
                         <span class="material-symbols-outlined">
                             fact_check
@@ -195,9 +237,11 @@
                         a data da publicação e se existem
                         outras fontes confiáveis confirmando a notícia.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="card-icone vermelho">
                         <span class="material-symbols-outlined">
                             warning
@@ -211,9 +255,11 @@
                         compartilhamentos imediatos podem ser sinais
                         de conteúdo enganoso.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="card-icone verde">
                         <span class="material-symbols-outlined">
                             verified_user
@@ -232,9 +278,11 @@
                        rel="noopener">
                         Acessar o TSE →
                     </a>
+
                 </article>
 
                 <article class="card">
+
                     <div class="card-icone vermelho">
                         <span class="material-symbols-outlined">
                             videocam
@@ -248,9 +296,11 @@
                         por inteligência artificial. Verifique sua
                         origem antes de acreditar ou compartilhar.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="card-icone azul">
                         <span class="material-symbols-outlined">
                             search
@@ -263,9 +313,11 @@
                         Leia o conteúdo completo e procure compreender
                         o contexto antes de tirar conclusões.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="card-icone verde">
                         <span class="material-symbols-outlined">
                             share
@@ -278,6 +330,7 @@
                         Na dúvida, não compartilhe. Procure confirmar
                         a informação antes de encaminhá-la.
                     </p>
+
                 </article>
 
             </div>
@@ -286,14 +339,19 @@
 
         <section class="sobre">
 
-            <span class="material-symbols-outlined">shield</span>
+            <span class="material-symbols-outlined">
+                shield
+            </span>
 
             <div>
+
                 <h2>Uma democracia bem informada.</h2>
+
                 <p>
                     Combater a desinformação é uma responsabilidade
                     coletiva. Informação confiável fortalece a cidadania.
                 </p>
+
             </div>
 
         </section>
@@ -301,10 +359,21 @@
     </main>
 
     <footer>
+
         <div class="container rodape">
-            <img class="logo" src="img/logo-urna.png" alt="Urna Cidadã">
-            <p>© 2026 Urna Cidadã · Educação e cidadania.</p>
+
+            <img
+                class="logo"
+                src="img/logo-urna.png"
+                alt="Urna Cidadã"
+            >
+
+            <p>
+                © 2026 Urna Cidadã · Educação e cidadania.
+            </p>
+
         </div>
+
     </footer>
 
     <script src="js/chatbot.js"></script>
