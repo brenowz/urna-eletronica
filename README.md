@@ -40,8 +40,8 @@ Mais do que apenas simular o ato de votar, o projeto tem um forte pilar de exten
 | :--- | :--- | :--- |
 | **Pesquisa & Documentação** | Breno Barros | [@brenowz](https://github.com/brenowz) |
 | **Front-end** | Breno Barros, Felipe Alexandrino e Ian Maciel | [@brenowz](https://github.com/brenowz) / [@felipealexandrino-prog](https://github.com/felipealexandrino-prog) / [@ianmaciel0612](https://github.com/ianmaciel0612) |
-| **Back-end** | Breno Barros e Guilherme Franklin | [@brenowz](https://github.com/brenowz) / [@guizaofran](https://github.com/guizaofran) |
-| **Tester (QA)** | Breno Barros, Felipe Alexandrino, Guilherme Franklin, Ian Maciel e Tarcísio de Oliveira | [@brenowz](https://github.com/brenowz) / [@felipealexandrino-prog](https://github.com/felipealexandrino-prog) / [@guizaofran](https://github.com/guizaofran) / [@ianmaciel0612](https://github.com/ianmaciel0612) / Tarcísio |
+| **Back-end** | Breno Barros e Felipe Alexandrino | [@brenowz](https://github.com/brenowz) / [@guizaofran](https://github.com/guizaofran) |
+| **Tester (QA)** | Breno Barros e Felipe Alexandrino| [@brenowz](https://github.com/brenowz) / [@felipealexandrino-prog](https://github.com/felipealexandrino-prog) / [@ianmaciel0612](https://github.com/ianmaciel0612) / Tarcísio |
 | **Produção (Conteúdo Educativo / Vídeo)** | Ian Maciel e Tarcísio de Oliveira | [@ianmaciel0612](https://github.com/ianmaciel0612) / Tarcísio |
 
 ---
